@@ -37,10 +37,28 @@ public class TestDrawing extends JPanel {
 //		r2.draw(g);
 		
 		Rectangle r2 = new Rectangle(new Point(100,100), 100, 100);
-		Circle c1 = new Circle(new Point(150,150), 50);
+	    Circle c1 = new Circle(new Point(150,150), 50);
 		g.setColor(Color.orange);
 		r2.draw(g);
 		c1.draw(g);
+		
+		g.setColor(Color.MAGENTA);
+		c1.moveBy(200, 0);
+		c1.draw(g);
+		
+		g.setColor(Color.CYAN);
+		c1.moveTo(500, 300);
+		c1.draw(g);
+		
+		Rectangle kvadrat = new Rectangle(new Point (200, 200), 100, 100);
+		kvadrat.draw(g);
+		Circle krug = new Circle();
+		int radius = (int) ((kvadrat.getWidth()*Math.sqrt(2))/2);
+		Point center = new Point(kvadrat.getUpperLeft().getX() + radius,
+				kvadrat.getUpperLeft().getY() + radius);
+		krug.setCenter(center);
+		krug.setRadius(radius);
+		krug.draw(g);
 		
 	}
 }

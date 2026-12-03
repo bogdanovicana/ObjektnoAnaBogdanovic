@@ -25,39 +25,66 @@ public Point(int x, int y, boolean selected) {
 	this.selected=selected;
 } 
 
-public double distance (Point p) {
-	double dx = x - p.getX();
-	double dy = y - p.getY();
-	return Math.sqrt(dx*dx + dy*dy);
+
+@Override
+public void draw(Graphics g) {
+	g.drawLine(x + 3, y, x - 3, y);
+	g.drawLine(x, y + 3, x, y - 3);
 	
 }
 
-public int getX() {
-		return x;
-}
-public int getY() {
-		return y;
-		
+public double distance(Point p) {
+	double dx = x - p.getX();
+	double dy = y - p.getY();
+	return Math.sqrt(dx*dx + dy*dy);
 }
 
-		
-public void setX(int x) {
-		this.x = x;
-			
-}
-
-public void setY(int y) {
-		this.y = y;
-		
+public boolean contains(int x, int y) {
+	return distance(new Point(x, y)) <= 2;
 }
 
 @Override
 public void draw(Graphics g){
 	g.drawLine(x + 3, y, x - 3, y);
 	g.drawLine(x, y + 3, x, y - 3);
-	// TODO Auto-generated method stub
 	
 }
+
+@Override
+public boolean equals(Object o) {
+	if(o instanceof Point) {
+		Point temp = (Point)o;
+		if(this.x == temp.getX() && this.y == temp.getY())
+			return true;
+	}
+	return false;
+}
+
+public in compareTo(Shape o) {
+	if(o instanceof Point) {
+		Point temp = (Point)o;
+		Point coordinateStart = new Point (0,0);
+		return this.distance(coordinateStart)-temp.distance(coordinateStart);
+	}
+	return 0;
+}
+
+public int getX() {
+	return x;
+}
+
+public int getY() {
+	return y;
+}
+
+public void setX(int x) {
+	this.x = x;
+}
+
+public void setY(int y) {
+	this.y = y;
+}
+
 
 
 		

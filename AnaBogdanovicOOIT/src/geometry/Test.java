@@ -25,18 +25,18 @@ public class Test {
 //		System.out.println(p2.getY());
 		
 //      VEZBE 4
-		Line l1 = new Line ();
+//		Line l1 = new Line ();
 //      Linija ima startPoint, endPoint i selected
-		l1.setStartPoint(p2);
-		l1.setEndPoint(new Point());
+//		l1.setStartPoint(p2);
+//		l1.setEndPoint(new Point());
 		
-		System.out.println(l1.getStartPoint());
-		System.out.println(l1.getEndPoint());
-		System.out.println(l1.isSelected());
+//		System.out.println(l1.getStartPoint());
+//		System.out.println(l1.getEndPoint());
+//		System.out.println(l1.isSelected());
 		
-		System.out.println(l1.getStartPoint().getX());
+//		System.out.println(l1.getStartPoint().getX());
 		
-		System.out.println("Duzina linije l1 je: " + l1.length());
+//		System.out.println("Duzina linije l1 je: " + l1.length());
 		
 
 	}
